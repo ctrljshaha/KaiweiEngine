@@ -23,17 +23,21 @@ class TestHinge{
         n1.setPosition(200,300);
         n1.setSize(50,50);
         n1.setColor(1,0,0,1);
-        n1.setMass(1);
-        n1.useBoxBody();
+        var n1Body = new PhysicsBody(); // 新建刚体组件
+        n1Body.setMass(1);              // 质量1（动态）
+        n1Body.setShapeBox();           // 方形
+        n1.setPhysicsBody(n1Body);      // 挂载到节点
         this.scene.addNode(n1);
 
-        // 刚体2：绿色方框        
+        // 刚体2：绿色方框（静态刚体：质量默认0）
         var n2 = new Node();
         n2.setPosition(200,150);
         n2.setSize(100,5);
         n2.setColor(0,1,0,1);
-        //n2.setMass(1);
-        n2.useBoxBody();
+        var n2Body = new PhysicsBody();
+        //n2Body.setMass(1);
+        n2Body.setShapeBox();
+        n2.setPhysicsBody(n2Body);
         this.scene.addNode(n2);
         
         var hinge = new BulletHinge();        // 创建铰链约束类

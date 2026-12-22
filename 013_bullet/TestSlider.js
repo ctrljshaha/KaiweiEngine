@@ -19,21 +19,25 @@ class TestSlider{
         });
         this.scene.addNode(lab);
         
-        // 约束节点1 红色方框
+        // 约束节点1 红色方框（静态刚体：质量默认0）
         this.n1 = new Node();
         this.n1.setPosition(10,300);
         this.n1.setSize(400,50);
         this.n1.setColor(1,0,0,1);
-        this.n1.useBoxBody();
+        var n1Body = new PhysicsBody(); // 新建刚体组件
+        n1Body.setShapeBox();           // 方形
+        this.n1.setPhysicsBody(n1Body); // 挂载到节点
         this.scene.addNode( this.n1);
-        
+
         // 约束节点2 绿色方块
         this.n2 = new Node();
         this.n2.setPosition(10,60);
         this.n2.setSize(30,30);
         this.n2.setColor(0,1,0,1);
-        this. n2.setMass(1);
-        this.n2.useBoxBody();
+        var n2Body = new PhysicsBody();
+        n2Body.setMass(1);              // 质量1（动态）
+        n2Body.setShapeBox();
+        this.n2.setPhysicsBody(n2Body);
         this.scene.addNode( this.n2);
         
         this.testSlider =new BulletSlider();            // 滑动约束类

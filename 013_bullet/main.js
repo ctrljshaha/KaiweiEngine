@@ -33,6 +33,16 @@ game.setFPS(60);           // 设置帧率
 
 // 增加场景
 var scene = new Scene();
+game.setFPS(500);
+ scene.getPhysicsWorld().setGravity(0,400); // 设置重力加速度
+scene.setDebugDraw(true);
+// 碰撞回调：nodeA/nodeB 为碰撞双方节点，phase 为 "begin"（开始接触）/"stay"（持续接触）/"end"（分离）
+// 注意：回调内不要销毁节点/刚体（销毁请延迟到帧末）
+scene.getPhysicsWorld().setOnCollision((nodeA, nodeB, phase) => {
+    if (phase == "begin") {
+        log("collision begin"); // 小球每次落地弹起会触发一次 begin
+    }
+});
 
 // 添加地面
 var ground = new Sprite();
@@ -43,7 +53,7 @@ scene.addNode(ground);
 game.pushScene(scene);
 
 // ----------------------------------------------------------------------------
-// 演示：自由落体
+// 演示：自由落体（组件式物理：PhysicsBody 组件挂载到节点，进场景自动模拟）
 // ----------------------------------------------------------------------------
 var ballBg = game.getResource().getTexture("yuan.png");
 var ball = new Sprite(); // 添加小球
@@ -51,44 +61,41 @@ ball.setPosition(0,0);
 ball.setSize(50,50);
 ball.setTexture(ballBg);
 
-//设置质量(无质量的物体是静止的)
-ball.setMass(1);
+// 地面刚体组件：方形（质量默认0，为静态刚体）
+var groundBody = new PhysicsBody();
+groundBody.setShapeBox();           // 地面使用方形
+groundBody.setRestitution(1);       // 地面的弹性系数
+groundBody.setFriction(1);          // 地面摩擦因数
+ground.setPhysicsBody(groundBody);  // 挂载到地面节点（挂载后由节点接管）
 
-//使用类型圆形
-ball.useSphereBody();
-
-//地面使用方形
-ground.useBoxBody();
-
-//添加弹性系数0-1（0软泥不回弹）
-ground.setRestitution(1); // 地面的弹性系数
-ball.setRestitution(1);   // 小球的弹性系数
-var res = ball.getRestitution(); // 读取小球的弹性系数
+// 小球刚体组件
+var ballBody = new PhysicsBody();
+ballBody.setMass(1);            // 设置质量(无质量的物体是静止的)
+ballBody.setShapeSphere();      // 使用类型圆形
+ballBody.setRestitution(1);     // 小球的弹性系数（0软泥不回弹）
+ballBody.setFriction(1);        // 小球摩擦因数
+var res = ballBody.getRestitution(); // 读取小球的弹性系数
 log("Restitution = " + res);
-
-//设置物体初速度
-ball.setSpeed(1,2);          // 设置小球初始速度，x方向速度，y方向速度
-var speed = ball.getSpeed(); // 读取小球初始速度，xy两个方向的速度
-log("vx = " + speed.x + " vy = " + speed.y);
-
-//给物体持久力
-ball.setCentralForce(2, 0);
-var force = ball.getCentralForce(); // 读取小球持久力，xy两个方向
-log("fx = " + force.x + " fy = " + force.y);
-
-//给物体默认瞬时力
-ball.setCentralImpulse(20,0);
-var impulse = ball.getCentralImpulse(); // 获取小球默认瞬时力
-log("ix = " + impulse.x + " iy = " + impulse.y);
-
-//添加摩擦因数
-ground.setFriction(1);
-ball.setFriction(1);
-var fri = ball.getFriction(); // 读取小球的摩擦系数
+var fri = ballBody.getFriction(); // 读取小球的摩擦系数
 log("Friction = " + fri);
 
-// 增加小球
+ball.setPhysicsBody(ballBody);  // 挂载到小球节点
+
+// 增加小球（进场景后刚体自动注册进物理世界）
 scene.addNode(ball);
+
+//设置物体初速度（需在刚体注册进物理世界后设置）
+ballBody.setVelocity(1,2);          // 设置小球初始速度，x方向速度，y方向速度
+var speed = ballBody.getVelocity(); // 读取小球速度，返回数组 [vx, vy]
+log("vx = " + speed[0] + " vy = " + speed[1]);
+
+//给物体持久力
+ballBody.setCentralForce(2, 0);
+var force = ballBody.getCentralForce(); // 读取小球持久力，返回数组 [fx, fy]
+log("fx = " + force[0] + " fy = " + force[1]);
+
+//给物体默认瞬时冲量
+ballBody.applyImpulse(20,0);
 
 
 // ----------------------------------------------------------------------------

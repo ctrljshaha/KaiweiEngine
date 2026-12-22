@@ -36,16 +36,20 @@ class TestConeTwist {
         base.setPosition(300, 250);
         base.setSize(100, 40);
         base.setColor(1, 0, 0, 1);   // 红色
-        base.useBoxBody();            // 不设置质量，默认为静态刚体
+        var baseBody = new PhysicsBody(); // 新建刚体组件（不设置质量，默认为静态刚体）
+        baseBody.setShapeBox();           // 方形
+        base.setPhysicsBody(baseBody);    // 挂载到节点
         this.scene.addNode(base);
-        
+
         // 摆动臂（绿色方块，动态刚体）
         var arm = new Node();
         arm.setPosition(300, 200);
         arm.setSize(40, 120);
         arm.setColor(0, 1, 0, 1);     // 绿色
-        arm.setMass(1);               // 质量1
-        arm.useBoxBody();
+        var armBody = new PhysicsBody(); // 新建刚体组件
+        armBody.setMass(1);              // 质量1
+        armBody.setShapeBox();
+        arm.setPhysicsBody(armBody);     // 挂载到节点
         this.scene.addNode(arm);
         
         // 创建圆锥扭曲约束
@@ -78,10 +82,10 @@ class TestConeTwist {
         anchorPoint.setColor(1, 1, 0, 1);    // 黄色
         this.scene.addNode(anchorPoint);
         
-        // 可选：给臂一个初始速度，展示摆动效果
-        arm.setSpeed(10, 0);          // 初速度0
-        // 或者施加一个瞬时力
-        //arm.setCentralImpulse(100, 0);
+        // 可选：给臂一个初始速度，展示摆动效果（需在刚体注册进物理世界后设置）
+        armBody.setVelocity(10, 0);   // 初速度
+        // 或者施加一个瞬时冲量
+        //armBody.applyImpulse(100, 0);
     }
 }
 
