@@ -23,7 +23,7 @@ else if (system == "WEIXIN")                   // 微信小游戏
 else if (system == "WEB") {                    // web平台，导出网页或安卓
     if (webDeviceType == "PC")                 // PC机上的浏览器
         game.init();                           // windows下浏览器默认窗口大小为800*600，自适应
-    else if (webDeviceType == "Phone")         // 手机上的浏览器
+    else if (webDeviceType == "Phone" || webDeviceType == "Pad") // 手机pad上的浏览器
         game.initSize(canvas.width/webDpr,canvas.height/webDpr); // 安卓导出时的逻辑分辨率
 }
  
@@ -109,6 +109,7 @@ for (var i = 0; i < trailCount; i++) {
 var wood = new Sprite();
 wood.setTexture(resWood);
 wood.setSize(50 * scaleX, 100 * scaleY);
+wood.setRotatePosition(50 * scaleX*0.5, 100 * scaleY*0.5);
 wood.setPosition(650 * scaleX, 350 * scaleY); 
 scene.addNode(wood);
  
