@@ -249,3 +249,4 @@ println("  - 拖拽鼠标: Arden_01 会跟随移动");
 println("  - attack01 动画循环播放, 0.53s 处触发 hit 事件");
 println("  - 自动每 2 秒输出 FPS 和 Spine 位置");
 game.run();
+
