@@ -127,3 +127,4 @@ map.stopAllAnims();                            // 停止节点上所有动画
 // addNode / removeNode / getNodes / click，需要这些能力请改用 Sprite 等完整节点
 
 game.run();
+
