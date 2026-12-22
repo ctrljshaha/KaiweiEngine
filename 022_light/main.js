@@ -57,3 +57,4 @@ scene.onMove((x, y) => {
 // scene.removeLight(light);      // 从场景移除
 
 game.run();
+
