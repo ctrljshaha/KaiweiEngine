@@ -1,4 +1,4 @@
-// 水果忍者小游戏，gemini生成，手工略微润色
+// 水果忍者 [横屏]，gemini生成，手工略微润色
 // 微信导出小游戏时，选择横屏。微信因为有大小限制，字体库需用工具精简大小
 // AI提问：“参考开维游戏引擎实例，把这个网址https://github.com/ChineseDron/fruit-ninja/tree/master的游戏转为开维游戏引擎js代码。参考代码如下：（拷贝002实例代码）”
 
@@ -21,7 +21,7 @@ else if (system == "WEIXIN")                   // 微信小游戏
 else if (system == "WEB") {                    // web平台，导出网页或安卓
     if (webDeviceType == "PC")                 // PC机上的浏览器
         game.init();                           // windows下浏览器默认窗口大小为800*600，自适应
-    else if (webDeviceType == "Phone")         // 手机上的浏览器
+    else if (webDeviceType == "Phone" || webDeviceType == "Pad") // 手机pad上的浏览器
         game.initSize(canvas.width/webDpr,canvas.height/webDpr); // 安卓导出时的逻辑分辨率
 }
 
@@ -116,6 +116,7 @@ function drawSegment(x1, y1, x2, y2, thickness) {
     line.setHide(false);
     line.setSize(distance + 2.5, thickness); 
     line.setPosition(x1, y1);
+    line.setRotatePosition((distance + 2.5)*0.5,thickness*0.5);
     line.setRotate(Math.atan2(dy, dx) * 180 / Math.PI);
     var alpha = 1.0;
     line.setColor(255, 255, 255, alpha);
@@ -239,6 +240,7 @@ function createFruit() {
     
     f.setTexture(resTex);
     f.setSize(type.size, type.size); 
+    f.setRotatePosition(type.size*0.5,type.size*0.5);
     f.fruitType = type;
     
     var startX = Math.random() * (w - 100) + 50;
@@ -359,7 +361,7 @@ function resetGame() {
     isGameOver = false; // 核心修改：放在最后重置状态位
 }
 
-scene.onPress((x, y) => {
+scene.onPress((x, y,action) => {
     // 修改点：必须在 GameOver 状态且 3 秒延时结束（canReturnToMenu 为 true）时才处理返回
     if (isGameOver) {
         if (!canReturnToMenu) return; // 3秒没到，点击无效
@@ -410,7 +412,7 @@ scene.onMove((x, y) => {
     }
 });
 
-scene.onRelease((x, y) => {
+scene.onRelease((x, y,action) => {
     isPressing = false;
     trailPoints = [];
     hasSwiped = false; // 释放时重置状态
@@ -746,12 +748,14 @@ var menuSandia = new Sprite();
 menuSandia.setTexture(game.getResource().getTexture("img/fruit/sandia.png"));
 menuSandia.setSize(100, 100);
 menuSandia.setPosition((w - 100) / 2, (h - 100) / 1.5);
+menuSandia.setRotatePosition(50,50);
 menuScene.addNode(menuSandia);
 
 var menuCircle = new Sprite();
 menuCircle.setTexture(resNewGame);
 menuCircle.setSize(200, 200);
 menuCircle.setPosition((w - 200) / 2, (h - 200) / 1.4);
+menuCircle.setRotatePosition(100,100);
 menuScene.addNode(menuCircle);
 
 // 左侧菜单 (Peach) - 圆圈略小
@@ -759,12 +763,14 @@ var menuPeach = new Sprite();
 menuPeach.setTexture(game.getResource().getTexture("img/fruit/peach.png"));
 menuPeach.setSize(70, 70);
 menuPeach.setPosition(w * 0.15, (h - 70) / 1.5);
+menuPeach.setRotatePosition(35,35);
 menuScene.addNode(menuPeach);
 
 var menuCircleLeft = new Sprite();
 menuCircleLeft.setTexture(game.getResource().getTexture("img/dojo.png"));
 menuCircleLeft.setSize(160, 160);
 menuCircleLeft.setPosition(w * 0.15 - 45, (h - 160) / 1.4);
+menuCircleLeft.setRotatePosition(80,80);
 menuScene.addNode(menuCircleLeft);
 
 // 右侧菜单 (Bomb) - 圆圈最小
@@ -772,12 +778,14 @@ var menuBomb = new Sprite();
 menuBomb.setTexture(game.getResource().getTexture("img/fruit/boom.png"));
 menuBomb.setSize(70, 70);
 menuBomb.setPosition(w * 0.8 - 70, (h - 70) / 1.45);
+menuBomb.setRotatePosition(35,35);
 menuScene.addNode(menuBomb);
 
 var menuCircleRight = new Sprite();
 menuCircleRight.setTexture(game.getResource().getTexture("img/quit.png"));
 menuCircleRight.setSize(130, 130);
 menuCircleRight.setPosition(w * 0.8 - 100, (h - 130) / 1.4);
+menuCircleRight.setRotatePosition(65,65);
 menuScene.addNode(menuCircleRight);
 
 
@@ -823,7 +831,9 @@ menuScene.upDate((time) => {
     if (descPos.x < 20) sprHomeDesc.setPosition(descPos.x + 8, descPos.y);
 
     // 原有旋转逻辑
+   
     menuSandia.setRotate(menuSandia.getRotate() - 1);
+    
     menuCircle.setRotate(menuCircle.getRotate() - 0.5);
     
     // 新增菜单旋转
