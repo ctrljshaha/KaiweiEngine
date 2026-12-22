@@ -46,3 +46,4 @@ var cy = size.y / 2;
 node.setPosition(200 - cx, 150 - cy);
 
 game.run();
+
