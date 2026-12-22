@@ -1,0 +1,24 @@
+v8inspector: version 0.5.0 Agent::Agent at 0X0000022224877450
+v8inspector: Debugger connection SUCCESS; Copy URL and open in Chrom browser:
+chrome-devtools://devtools/bundled/js_app.html?experiments=true&v8only=true&ws=127.0.0.1:33963/0007007b-005a-40d8-8035-00e50015004d
+v8inspector: Debugger attached.
+v8inspector: Dispatching message: {"id":1,"method":"Network.enable","params":{"maxPostDataSize":65536}}
+v8inspector: Dispatching message: {"id":2,"method":"Network.setAttachDebugStack","params":{"enabled":true}}
+v8inspector: Dispatching message: {"id":3,"method":"Runtime.enable","params":{}}
+v8inspector: Dispatching message: {"id":4,"method":"Debugger.enable","params":{"maxScriptsCacheSize":10000000}}
+v8inspector: Dispatching message: {"id":5,"method":"Debugger.setPauseOnExceptions","params":{"state":"none"}}
+v8inspector: Dispatching message: {"id":6,"method":"Debugger.setAsyncCallStackDepth","params":{"maxDepth":32}}
+v8inspector: Dispatching message: {"id":7,"method":"Profiler.enable","params":{}}
+v8inspector: Dispatching message: {"id":8,"method":"Network.clearAcceptedEncodingsOverride","params":{}}
+v8inspector: Dispatching message: {"id":9,"method":"Debugger.setBlackboxPatterns","params":{"patterns":["/node_modules/|^node:"],"skipAnonymous":false}}
+v8inspector: Dispatching message: {"id":10,"method":"Runtime.runIfWaitingForDebugger","params":{}}
+v8inspector: Dispatching message: {"id":11,"method":"Debugger.setBreakpointByUrl","params":{"lineNumber":7931,"url":"kwjs.js","columnNumber":0,"condition":""}}
+v8inspector: Dispatching message: {"id":12,"method":"Debugger.setBreakpointByUrl","params":{"lineNumber":7952,"url":"kwjs.js","columnNumber":0,"condition":""}}
+v8inspector: Dispatching message: {"id":13,"method":"Debugger.setBreakpointByUrl","params":{"lineNumber":366,"url":"kwjs.js","columnNumber":0,"condition":""}}
+v8inspector: Dispatching message: {"id":14,"method":"Debugger.setBreakpointByUrl","params":{"lineNumber":4952,"url":"http://localhost:8080/runjs.js","columnNumber":0,"condition":""}}
+v8inspector: Dispatching message: {"id":15,"method":"Debugger.setBreakpointByUrl","params":{"lineNumber":4947,"url":"http://localhost:8080/runjs.js","columnNumber":0,"condition":""}}
+v8inspector: Dispatching message: {"id":16,"method":"Debugger.getScriptSource","params":{"scriptId":"4"}}
+v8inspector: Dispatching message: {"id":17,"method":"Runtime.getProperties","params":{"objectId":"2863607579783229686.1.1","ownProperties":false,"accessorPropertiesOnly":false,"nonIndexedPropertiesOnly":false,"generatePreview":true}}
+v8inspector: Dispatching message: {"id":18,"method":"Debugger.resume","params":{"terminateOnResume":false}}
+[ALSOFT] (WW) Error generated on context 0x2222a8f0ee0, code 0xa003, "Data size 3306 is not a multiple of frame size 4 (1 unpack alignment)"
+OpenAL Error: Invalid Value

@@ -1,0 +1,25 @@
+{
+    "version": "2.0",
+    "proName": "wangzhe",
+    "entry": "main.js",
+    "file": {
+        "c": {
+            "core": {
+                "c": {},
+                "n": [
+                    "utils.js",
+                    "assets.js",
+                    "audio.js",
+                    "effects.js",
+                    "hud.js",
+                    "game.js"
+                ]
+            }
+        },
+        "n": [
+            "core",
+            "main.js"
+        ]
+    },
+    "scene": {}
+}

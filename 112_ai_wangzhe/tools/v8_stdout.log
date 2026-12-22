@@ -1,0 +1,38 @@
+.\wangzhe.gmp
+Roaming AppData: C:\Users\wangz\AppData\Local
+debug
+ ‰»Îgbk
+ asset arena 3200x900
+ asset heroAlly 120x140
+ asset heroEnemy 120x140
+ asset minionAlly 64x78
+ asset minionAllyRanged 64x78
+ asset minionEnemy 64x78
+ asset minionEnemyRanged 64x78
+ asset towerAlly 136x190
+ asset towerEnemy 136x190
+ asset crystalAlly 160x186
+ asset crystalEnemy 160x186
+ asset slash 128x96
+ asset ring 128x128
+ asset target 128x128
+ asset beam 72x360
+ asset projectile 64x64
+ asset spark 32x32
+ asset hit 96x96
+ asset iconAtk 96x96
+ asset iconQ 96x96
+ asset iconE 96x96
+ asset iconR 96x96
+ asset panel 256x128
+ asset buttonGold 256x80
+ asset buttonBlue 256x80
+ asset minimap 280x96
+ asset titleCrest 192x192
+Failed to load texture
+ asset portraitAlly -842150451x-842150451
+Failed to load texture
+ asset portraitEnemy -842150451x-842150451
+onRelease		-1
+onRelease		-1
+onRelease		-1
