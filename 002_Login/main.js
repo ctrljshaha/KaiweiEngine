@@ -23,7 +23,7 @@ else if (system == "WEIXIN")                   // 微信小游戏
 else if (system == "WEB") {                    // web平台，导出网页或安卓
     if (webDeviceType == "PC")                 // PC机上的浏览器
         game.init();                           // windows下浏览器默认窗口大小为800*600，自适应
-    else if (webDeviceType == "Phone")         // 手机上的浏览器
+    else if (webDeviceType == "Phone" || webDeviceType == "Pad") // 手机pad上的浏览器
         game.initSize(canvas.width/webDpr,canvas.height/webDpr); // 安卓导出时的逻辑分辨率
 }
  
@@ -274,17 +274,17 @@ var sprAir = new Sprite(); // 新建精灵
 sprAir.setTexture(resBtnAir); // 设置精灵背景
 sprAir.setSize(30,30); // 设置精灵大小
 sprAir.setPosition(30, 420); // 标签位置横坐标，纵坐标。
-sprAir.click(()=>{ // 点击回调函数，更换图片
-});
-sprAir.longClick(()=>{ // 长按回调函数，更换图片
-});
+//sprAir.click(()=>{ // 点击回调函数，更换图片
+//});
+//sprAir.longClick(()=>{ // 长按回调函数，更换图片
+//});
 scene.addNode(sprAir); // 加入到场景中
 // 根据场景中鼠标位置拖动精灵，按住、移动、释放的回调
 var offsetx = 0; // 精灵横坐标
 var offsety = 0; // 精灵纵左边
 var isPressPlane = false; // 释放按住飞机
 // 场景中鼠标点击回调
-scene.onPress((x,y)=>{
+scene.onPress((x,y,action)=>{
     if(sprAir.isContainPostion(x,y)) // 判断鼠标位置释放在精灵范围之内
     {
         // 点击精灵并计算位置，保留位置
@@ -304,7 +304,7 @@ scene.onMove((x,y)=>{
         sprAir.setPosition(x+offsetx, y+offsety);
 });
 // 场景中鼠标抬起回调
-scene.onRelease((x,y)=>{
+scene.onRelease((x,y,action)=>{
 });
  
  
