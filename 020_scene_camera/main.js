@@ -56,3 +56,4 @@ scene.upDate((dt) => {
 });
 
 game.run();
+ 
