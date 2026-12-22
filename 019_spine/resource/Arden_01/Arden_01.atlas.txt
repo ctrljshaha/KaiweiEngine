@@ -1,0 +1,84 @@
+Arden_01.png
+pma: false
+size:482,390
+filter:Linear,Linear
+arm01_01
+bounds:427,40,22,45
+arm01_02
+bounds:442,100,23,44
+arm02_01
+bounds:88,2,24,30
+rotate: 90
+arm02_02
+bounds:451,74,24,29
+rotate: 90
+blast01_01
+bounds:391,311,78,77
+blast02_01
+bounds:164,171,90,106
+blast02_02
+bounds:164,63,90,106
+blast02_03
+bounds:256,133,90,106
+blast02_04
+bounds:348,133,90,106
+blast03_01
+bounds:32,16,54,28
+blast03_02
+bounds:95,73,139,67
+rotate: 90
+blast03_03
+bounds:2,46,166,91
+rotate: 90
+body01
+bounds:149,14,51,47
+collar02
+bounds:451,40,32,26
+rotate: 90
+dec01
+bounds:437,6,32,33
+rotate: 90
+dec02
+bounds:400,41,25,44
+dec03
+bounds:255,5,18,43
+rotate: 90
+devil01
+bounds:2,214,146,174
+efc_Knife Light
+bounds:261,308,128,80
+foot01_01
+bounds:440,146,31,44
+foot01_02
+bounds:440,192,29,47
+foot02_01
+bounds:411,87,29,44
+foot02_02
+bounds:2,2,28,42
+hand01
+bounds:120,2,24,25
+rotate: 90
+head01
+bounds:392,241,68,70
+rotate: 90
+head02
+bounds:256,25,67,70
+rotate: 90
+head03
+bounds:328,25,67,70
+rotate: 90
+shield01
+bounds:261,241,65,129
+rotate: 90
+shoulder01
+bounds:95,28,52,43
+shoulder02
+bounds:400,7,31,35
+rotate: 90
+smoke01
+bounds:150,279,109,109
+waist01
+bounds:202,15,51,46
+wep_sw010
+bounds:256,94,37,153
+rotate: 90

@@ -1,0 +1,22 @@
+{
+    "file": {
+        "c": {
+            "core": {
+                "c": {
+                },
+                "n": [
+                    "env.js",
+                    "login.js"
+                ]
+            }
+        },
+        "n": [
+            "core",
+            "main.js"
+        ]
+    },
+    "proName": "ESMDemo",
+    "scene": {
+    },
+    "version": "2.0"
+}
