@@ -1,0 +1,24 @@
+dragon.png
+pma: false
+size:1024,578
+filter:Linear,Linear
+tail
+bounds:768,2,200,170
+seg1
+bounds:224,274,220,170
+seg2
+bounds:446,274,220,170
+seg3
+bounds:668,274,220,170
+seg4
+bounds:2,274,220,170
+seg5
+bounds:324,2,220,170
+seg6
+bounds:546,2,220,170
+claw1
+bounds:2,446,150,130
+claw2
+bounds:154,446,150,130
+head
+bounds:2,2,320,270

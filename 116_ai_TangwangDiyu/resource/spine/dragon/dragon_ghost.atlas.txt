@@ -1,0 +1,24 @@
+dragon_ghost.png
+pma: false
+size:1024,578
+filter:Linear,Linear
+g_tail
+bounds:768,2,200,170
+g_seg1
+bounds:224,274,220,170
+g_seg2
+bounds:446,274,220,170
+g_seg3
+bounds:668,274,220,170
+g_seg4
+bounds:2,274,220,170
+g_seg5
+bounds:324,2,220,170
+g_seg6
+bounds:546,2,220,170
+g_claw1
+bounds:2,446,150,130
+g_claw2
+bounds:154,446,150,130
+g_head
+bounds:2,2,320,270
