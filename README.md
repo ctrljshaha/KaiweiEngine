@@ -4,9 +4,9 @@
 
 ## 一、简介
 
-**开维游戏引擎（Kaiwei Engine）** 是一款基于JavaScript语法规范设计的游戏开发软件。引擎完全自主开发，底层由C++编写，逐步扩展实现JavaScript的跨平台运行。配套提供集成开发环境（IDE），支持JavaScript调试，支持一键打包生成多平台应用程序。功能持续完善中。
+**开维游戏引擎（Kaiwei Engine）** 是一款基于JavaScript语法规范设计的游戏开发软件。引擎完全自主开发，底层由C++编写，逐步扩展实现JavaScript的跨平台运行。配套提供集成开发环境（IDE），支持JavaScript调试，支持一键打包生成多平台应用程序。
 
-开维游戏引擎js代码跨平台通用，一次编写，多端运行。**支持导出exe、网页html、微信小游戏**。网页使用wasm运行，小游戏运行效率网页版和exe无太大差别，比原生javacript游戏引擎运行速度快数倍。
+开维游戏引擎js代码跨平台通用，一次编写，多端运行。**支持导出exe、网页html、微信小游戏、安卓apk**。网页使用wasm运行，小游戏运行效率网页版和exe无太大差别，比原生javacript游戏引擎运行速度快数倍。
 
 开维游戏引擎适合AI写小游戏、特效或功能模块。利用AI模型自动生成特效代码，代码短小精炼，函数简单易懂，200行左右即可完成独立功能。导出的html网页可以内嵌到各种网站、安卓苹果手机app中。
 
@@ -67,6 +67,8 @@
 游戏引擎： [https://www.ikaiwei.com/download/gamejs/kaiwei_gameide_setup.exe](https://www.ikaiwei.com/download/gamejs/kaiwei_gameide_setup.exe)
 
 游戏源码：[https://www.ikaiwei.com/download/gamejs/example.zip](https://www.ikaiwei.com/download/gamejs/example.zip)
+
+github源码：[https://github.com/ctrljshaha/KaiweiEngine](https://https://github.com/ctrljshaha/KaiweiEngine)
 
 开发文档：[https://www.ikaiwei.com/gamejs/api/index.html](https://www.ikaiwei.com/gamejs/api/index.html)
 
