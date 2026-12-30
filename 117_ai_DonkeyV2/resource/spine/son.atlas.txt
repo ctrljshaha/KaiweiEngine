@@ -1,0 +1,16 @@
+son.png
+pma: false
+size:256,256
+filter:Linear,Linear
+s_head
+bounds:4,4,84,88
+s_torso
+bounds:92,4,96,112
+s_arm_up
+bounds:192,4,44,56
+s_arm_lo
+bounds:4,120,44,60
+s_thigh
+bounds:52,120,40,68
+s_shin
+bounds:96,120,48,64

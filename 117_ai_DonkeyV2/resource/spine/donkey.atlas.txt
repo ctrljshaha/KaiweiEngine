@@ -1,0 +1,14 @@
+donkey.png
+pma: false
+size:256,512
+filter:Linear,Linear
+d_body
+bounds:4,8,256,132
+d_head
+bounds:4,144,128,148
+d_tail
+bounds:136,144,52,100
+d_leg_up
+bounds:192,144,40,60
+d_leg_lo
+bounds:4,296,40,64

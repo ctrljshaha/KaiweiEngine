@@ -1,0 +1,16 @@
+father.png
+pma: false
+size:256,256
+filter:Linear,Linear
+f_head
+bounds:4,4,96,104
+f_torso
+bounds:104,4,112,136
+f_arm_up
+bounds:4,144,48,64
+f_arm_lo
+bounds:56,144,48,72
+f_thigh
+bounds:108,144,44,80
+f_shin
+bounds:156,144,56,76
